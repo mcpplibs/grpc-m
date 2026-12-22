@@ -170,7 +170,7 @@ jobs:
           # serves from the mwrap-1.83.0 archive, so their directories must not
           # change: the step below proves it.
           assert upstream == "1.83.0"
-          assert runtime["version"] in (upstream, upstream + ".1", upstream + ".2"), runtime["version"]
+          assert runtime["version"] in (upstream, upstream + ".1", upstream + ".2", upstream + ".3"), runtime["version"]
           assert plugin["version"] == rule["version"] == upstream + ".1"
           print("runtime", runtime["version"], "host tools", plugin["version"], "same pinned source")
           PYVERS

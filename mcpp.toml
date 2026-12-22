@@ -2,7 +2,7 @@
 [package]
 namespace = "mcpplibs.mwrap"
 name = "grpc"
-version = "1.83.0.2"
+version = "1.83.0.3"
 standard    = "c++23"
 description = "gRPC 1.83.0 for mcpp — upstream C++ source vendored and built by this manifest, with abseil / protobuf / re2 / c-ares / OpenSSL taken from mcpp-index instead of re-vendored."
 license = "Apache-2.0"
@@ -23,6 +23,10 @@ repo        = "https://github.com/mcpplibs/grpc-m"
 # 1.83.0.2 (wrapper revision): OpenSSL and zlib are ranges, `~3.5.9` (the
 # 3.5 LTS line) and `^1.3.2`, so a program may pick a newer release of either
 # (mcpplibs.mwrap.openssl 3.5.10, zlib 1.4) and still link one copy.
+#
+# 1.83.0.3 (wrapper revision): c-ares is a range too, `^1.34.5`, so a
+# program may use this package together with a newer c-ares (the collection's
+# `c_ares` library, 1.34.9) and still link one copy.
 platforms   = ["linux", "macos"]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1142,7 +1146,7 @@ sources = [
 ]
 
 [feature-deps.ares]
-compat.c-ares = "1.34.5"
+compat.c-ares = "^1.34.5"
 
 # ── codegen ──────────────────────────────────────────────────────────────────
 # Turning it on gives the consumer the whole toolchain — protoc, the

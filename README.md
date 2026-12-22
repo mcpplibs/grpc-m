@@ -19,14 +19,14 @@
 ## Quick Start
 
 ```sh
-mcpp new greeter --template mcpplibs.mwrap.grpc@1.83.0.2
+mcpp new greeter --template mcpplibs.mwrap.grpc@1.83.0.3
 cd greeter
 mcpp run
 ```
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.grpc = { version = "1.83.0.2", features = ["codegen"] }
+mcpplibs.mwrap.grpc = { version = "1.83.0.3", features = ["codegen"] }
 ```
 
 ## Two ways to use it
