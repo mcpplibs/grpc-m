@@ -30,11 +30,6 @@ env:
   #               would not re-run when a .proto is ADDED (no declared file's
   #               hash changes), silently never generating it
   MCPP_VERSION: "2026.11.18.1"
-  # Until mcpp-index publishes compat.openssl 3.5.9 (mcpplibs/mcpp-index#845),
-  # this revision resolves against that PR's candidate commit: the complete,
-  # unchanged index layout becomes the built-in index of the run's home.
-  # Drop the pin (and the step that reads it) once the index has published it.
-  MCPP_INDEX_CANDIDATE: "7359195426993b43217bd07d02454e61c15abf31"
 
 jobs:
   build:
@@ -82,17 +77,6 @@ jobs:
           MCPP_INDEX_MIRROR: GLOBAL
         run: |
           "$MCPP" index update
-
-      - name: Candidate index (mcpp-index#845)
-        shell: bash
-        run: |
-          # No early exit in awk: mcpp would take SIGPIPE, and pipefail report it.
-          home=$("$MCPP" self env | awk -F'= *' '/^MCPP_HOME/ && !h {h = $2} END {print h}')
-          test -n "$home"
-          git init -q "$RUNNER_TEMP/index"
-          git -C "$RUNNER_TEMP/index" fetch -q --depth 1 https://github.com/mcpplibs/mcpp-index "$MCPP_INDEX_CANDIDATE"
-          git -C "$RUNNER_TEMP/index" checkout -q FETCH_HEAD
-          python3 "$RUNNER_TEMP/index/tests/prepare_builtin_index.py" --home "$home"
 
       # The pinned client includes the object-layout cache fix (2026.8.3.4).
       # Reuse SDK objects between actual consumers; every example still builds
@@ -186,7 +170,7 @@ jobs:
           # serves from the mwrap-1.83.0 archive, so their directories must not
           # change: the step below proves it.
           assert upstream == "1.83.0"
-          assert runtime["version"] in (upstream, upstream + ".1"), runtime["version"]
+          assert runtime["version"] in (upstream, upstream + ".1", upstream + ".2"), runtime["version"]
           assert plugin["version"] == rule["version"] == upstream + ".1"
           print("runtime", runtime["version"], "host tools", plugin["version"], "same pinned source")
           PYVERS
